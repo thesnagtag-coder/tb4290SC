@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>The Toddler Blind-Spot Check — SafeLife by The Snag Tag</title>
+<meta name="description" content="A 5-minute walk through your home. Find out what a toddler could get into today — free, from The Snag Tag.">
+<style>
+:root{
+  --accent:#F59E0B; --accent-dark:#D97706; --accent-rgb:245,158,11;
+}
+body[data-mode="light"], body{
+  --bg:#F9F6F0; --surface:#FFFFFF; --surface-2:#EDE6D6; --tile:#F9F6F0;
+  --ink:#0D1B2A; --ink-mid:#3A4A5C; --ink-soft:#6B7A8D; --line:#E4DBC8;
+  --navy:#0D1B2A; --navy-2:#132335;
+  --safe:#15803D; --safe-bg:#E7F5EC;
+  --flag:#B45309; --flag-bg:#FDF1DF;
+}
+body[data-mode="dark"]{
+  --bg:#0B1420; --surface:#13202F; --surface-2:#1C2C3E; --tile:#0F1A28;
+  --ink:#EDF2F7; --ink-mid:#B7C4D1; --ink-soft:#8194A7; --line:#243549;
+  --navy:#0D1B2A; --navy-2:#0A1622;
+  --safe:#4ADE80; --safe-bg:#122A1C;
+  --flag:#FBBF6B; --flag-bg:#2E2311;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+}
+h1,h2,h3,h4{font-family:'Sora',Inter,sans-serif; margin:0}
+::selection{background:rgba(var(--accent-rgb),.35)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ---- topbar ---- */
+.topbar{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff;
+  padding:12px 18px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:0; z-index:20; box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.topbar-left{display:flex; align-items:center; gap:10px}
+.topbar-logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;flex:none}
+.topbar-logo svg{width:18px;height:18px;stroke:#0D1B2A}
+.topbar-name{font-weight:700; font-size:16px; letter-spacing:-.2px}
+.topbar-name span{color:var(--accent)}
+.topbar-sub{font-size:11px; color:rgba(255,255,255,.6); font-weight:500}
+.topbar-tools{display:flex; gap:6px}
+.tool-btn{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16); color:#fff; border-radius:8px; padding:7px 10px; font-size:13px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:5px}
+.tool-btn:hover{background:rgba(255,255,255,.17)}
+
+/* ---- progress ---- */
+.progress-wrap{position:sticky; top:56px; z-index:19; background:var(--bg); padding:10px 18px 8px; border-bottom:1px solid var(--line)}
+.progress-track{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; max-width:640px; margin:0 auto}
+.progress-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-dark)); border-radius:99px; transition:width .35s ease; width:0%}
+.progress-label{max-width:640px; margin:6px auto 0; font-size:12px; color:var(--ink-soft); font-weight:600; display:flex; justify-content:space-between}
+
+/* ---- layout ---- */
+main{max-width:640px; margin:0 auto; padding:28px 20px 90px}
+.screen{display:none; animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+/* ---- hook / start ---- */
+.hook-badge{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--flag); font-weight:700; font-size:12.5px; padding:5px 12px; border-radius:99px; margin-bottom:18px}
+.hook h1{font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.15; margin-bottom:14px}
+.hook h1 em{font-style:normal; color:var(--accent-dark)}
+body[data-mode="dark"] .hook h1 em{color:var(--accent)}
+.hook p.lede{font-size:1.05rem; color:var(--ink-mid); margin-bottom:22px}
+.hook-facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:26px}
+.hook-fact{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center}
+.hook-fact .n{font-family:'Sora',sans-serif; font-size:1.4rem; font-weight:700; color:var(--accent-dark)}
+body[data-mode="dark"] .hook-fact .n{color:var(--accent)}
+.hook-fact .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:12px; padding:15px 22px; font-size:16px; font-weight:700; cursor:pointer;
+  border:none; width:100%; text-align:center;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#1A1200; box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:10px 16px; font-size:14px; width:auto}
+.hint-row{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); justify-content:center}
+
+/* ---- zone chip on check screens ---- */
+.zone-chip{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--ink-mid); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding:5px 11px; border-radius:99px; margin-bottom:16px}
+.zone-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-dark)}
+body[data-mode="dark"] .zone-chip .dot{background:var(--accent)}
+
+.check-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px 22px; box-shadow:0 2px 12px rgba(13,27,42,.06)}
+.check-card .verb{font-size:12.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px}
+body[data-mode="dark"] .check-card .verb{color:var(--accent)}
+.check-card h2{font-size:1.35rem; line-height:1.3; margin-bottom:10px}
+.check-card .prompt{font-size:1rem; color:var(--ink-mid); margin-bottom:20px}
+.check-card .prompt strong{color:var(--ink)}
+.opts{display:flex; flex-direction:column; gap:10px; margin-bottom:4px}
+.opt{
+  display:flex; align-items:center; gap:12px; background:var(--tile); border:1.5px solid var(--line);
+  border-radius:12px; padding:14px 16px; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink);
+  transition:border-color .15s, background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--line); flex:none; display:flex;align-items:center;justify-content:center; font-size:13px; font-weight:800; color:transparent}
+.opt.selected{border-color:var(--accent-dark)}
+body[data-mode="dark"] .opt.selected{border-color:var(--accent)}
+.opt.selected.safe{background:var(--safe-bg); border-color:var(--safe)}
+.opt.selected.safe .ic{border-color:var(--safe); color:var(--safe)}
+.opt.selected.flag{background:var(--flag-bg); border-color:var(--flag)}
+.opt.selected.flag .ic{border-color:var(--flag); color:var(--flag)}
+.change-hint{font-size:12.5px; color:var(--ink-soft); margin:10px 0 0}
+
+.reveal{margin-top:18px; border-radius:12px; padding:16px 18px; border-left:4px solid var(--accent-dark); background:var(--surface-2); display:none}
+body[data-mode="dark"] .reveal{border-left-color:var(--accent)}
+.reveal.show{display:block; animation:fade .3s ease}
+.reveal .rk{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px}
+body[data-mode="dark"] .reveal .rk{color:var(--accent)}
+.reveal.good{border-left-color:var(--safe); background:var(--safe-bg)}
+.reveal.good .rk{color:var(--safe)}
+.reveal.bad{border-left-color:var(--flag); background:var(--flag-bg)}
+.reveal.bad .rk{color:var(--flag)}
+.reveal p{margin:0 0 8px; font-size:14.5px; color:var(--ink-mid)}
+.reveal p:last-child{margin-bottom:0}
+.reveal .src{font-size:12.5px; color:var(--ink-soft); font-style:italic}
+
+.nav-row{display:flex; gap:10px; margin-top:22px}
+.nav-row .btn{flex:1}
+.nav-back{background:transparent; color:var(--ink-soft); border:none; font-size:13px; font-weight:600; cursor:pointer; padding:8px; margin-top:10px; width:100%; text-align:center}
+
+/* ---- result ---- */
+.result-head{text-align:center; margin-bottom:24px}
+.result-head .kicker{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft)}
+.result-head h1{font-size:1.8rem; margin:8px 0 4px}
+.result-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 26px}
+.rstat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 8px; text-align:center}
+.rstat .n{font-family:'Sora',sans-serif; font-size:1.9rem; font-weight:700}
+.rstat.total .n{color:var(--ink)}
+.rstat.safe .n{color:var(--safe)}
+.rstat.flag .n{color:var(--flag)}
+.rstat .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px}
+
+.zone-bars{display:flex; flex-direction:column; gap:10px; margin-bottom:26px}
+.zbar-row{display:flex; align-items:center; gap:10px}
+.zbar-label{width:112px; flex:none; font-size:13px; font-weight:600; color:var(--ink-mid)}
+.zbar-track{flex:1; height:9px; background:var(--surface-2); border-radius:99px; overflow:hidden}
+.zbar-fill{height:100%; border-radius:99px; background:var(--safe)}
+.zbar-fill.partial{background:var(--flag)}
+.zbar-count{width:38px; flex:none; text-align:right; font-size:12.5px; font-weight:700; color:var(--ink-soft)}
+
+.section-h{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:26px 0 12px}
+.finding{display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:none}
+.finding .fic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.finding.flag .fic{background:var(--flag-bg); color:var(--flag)}
+.finding.safe .fic{background:var(--safe-bg); color:var(--safe)}
+.finding .ft{font-weight:700; font-size:14.5px; margin-bottom:2px}
+.finding .fd{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+
+.quickwin{background:var(--surface); border:1.5px solid var(--accent-dark); border-radius:16px; padding:20px; margin:8px 0 26px}
+body[data-mode="dark"] .quickwin{border-color:var(--accent)}
+.quickwin .qk{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:8px}
+body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
+.quickwin h3{font-size:1.1rem; margin-bottom:8px}
+.quickwin p{font-size:14.5px; color:var(--ink-mid); margin:0}
+
+.bridge{background:linear-gradient(160deg,var(--navy),var(--navy-2)); color:#fff; border-radius:18px; padding:26px 22px; margin:10px 0 20px}
+.bridge .bk{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent)}
+.bridge h3{font-size:1.4rem; margin:8px 0 12px; line-height:1.3}
+.bridge p{font-size:14.5px; color:rgba(255,255,255,.82); margin:0 0 14px}
+.bridge .still{background:rgba(255,255,255,.07); border-radius:12px; padding:14px 16px; margin:14px 0}
+.bridge .still h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:rgba(255,255,255,.55); margin-bottom:8px}
+.bridge .still ul{margin:0; padding-left:18px; font-size:13.5px; color:rgba(255,255,255,.85)}
+.bridge .still li{margin-bottom:5px}
+.bridge .btn-primary{margin-top:6px}
+.bridge .note{font-size:11.5px; color:rgba(255,255,255,.45); margin-top:10px; text-align:center}
+
+.restart-row{text-align:center; margin-top:8px}
+.restart-row button{background:none; border:none; color:var(--ink-soft); font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer}
+
+.disclaimer{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:30px; padding-top:18px; border-top:1px solid var(--line); line-height:1.6}
+</style>
+</head>
+<body data-mode="light">
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6.8 20.5v-3.2a5.2 5.2 0 0 1 10.4 0v3.2"/></svg></span>
+    <div>
+      <div class="topbar-name">Safe<span>Life</span></div>
+      <div class="topbar-sub">by The Snag Tag &middot; Toddler Blind-Spot Check</div>
+    </div>
+  </div>
+  <div class="topbar-tools">
+    <button class="tool-btn" id="modeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</div>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label"><span id="progressText">Check 1 of 9</span><span id="progressPct">0%</span></div>
+</div>
+
+<main>
+
+  <!-- SCREEN: HOOK -->
+  <section class="screen active" id="screen-hook">
+    <div class="hook">
+      <span class="hook-badge">👀 For parents of a 1&ndash;3 year old</span>
+      <h1>Walk your home for <em>5 minutes.</em><br>See what your toddler already sees.</h1>
+      <p class="lede">Nine real hazards, pulled from The Snag Tag's own 84-check SafeLife Toddler system. No signup, no fear-mongering &mdash; just a fast look at what a 1&ndash;3 year old could get into today.</p>
+      <div class="hook-facts">
+        <div class="hook-fact"><div class="n">9</div><div class="t">real checks</div></div>
+        <div class="hook-fact"><div class="n">~5</div><div class="t">minutes</div></div>
+        <div class="hook-fact"><div class="n">£0</div><div class="t">to start</div></div>
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button">Start the Blind-Spot Check →</button>
+      <div class="hint-row">Free. No account. Your answers stay on this device.</div>
+    </div>
+  </section>
+
+  <!-- SCREEN: CHECK (template, populated by JS) -->
+  <section class="screen" id="screen-check">
+    <span class="zone-chip"><span class="dot"></span><span id="chkZone">Bedroom &amp; Sleep</span></span>
+    <div class="check-card">
+      <div class="verb" id="chkVerb">Look</div>
+      <h2 id="chkTitle"></h2>
+      <p class="prompt" id="chkPrompt"></p>
+      <div class="opts" id="chkOpts"></div>
+      <p class="change-hint">Pick either one — you can change your answer any time before you move on.</p>
+      <div class="reveal" id="chkReveal">
+        <div class="rk" id="revealKicker">Here's what actually matters</div>
+        <p id="revealWhy"></p>
+        <p id="revealHow"></p>
+        <p class="src" id="revealSrc"></p>
+      </div>
+      <div class="nav-row" id="chkNavRow" style="display:none">
+        <button class="btn btn-primary" id="chkNextBtn" type="button">Next check →</button>
+      </div>
+    </div>
+    <button class="nav-back" id="chkBackBtn" type="button">← back</button>
+  </section>
+
+  <!-- SCREEN: RESULT -->
+  <section class="screen" id="screen-result">
+    <div class="result-head">
+      <div class="kicker">Your Toddler Blind-Spot Check</div>
+      <h1 id="resultHeadline">Here's what you found</h1>
+    </div>
+
+    <div class="result-stats">
+      <div class="rstat total"><div class="n" id="statTotal">9</div><div class="t">checked today</div></div>
+      <div class="rstat safe"><div class="n" id="statSafe">0</div><div class="t">already sorted</div></div>
+      <div class="rstat flag"><div class="n" id="statFlag">0</div><div class="t">need attention</div></div>
+    </div>
+
+    <div class="zone-bars" id="zoneBars"></div>
+
+    <div class="section-h">What to check today</div>
+    <div id="findingsFlag"></div>
+
+    <div class="section-h">Already sorted</div>
+    <div id="findingsSafe"></div>
+
+    <div class="quickwin" id="quickwin">
+      <div class="qk">⚡ Quick win — do this now, free</div>
+      <h3 id="qwTitle"></h3>
+      <p id="qwBody"></p>
+    </div>
+
+    <div class="bridge">
+      <div class="bk">The complete system</div>
+      <h3 id="bridgeHeadline">You found the gaps. Here's what closes them.</h3>
+      <p id="bridgeBody"></p>
+      <div class="still">
+        <h4>Today's check opened 5 of 6 zones on purpose. The 6th is still closed:</h4>
+        <ul>
+          <li><strong>Feelings &amp; Safeguarding</strong> — body-safety language, tantrums, screen time, and the red flags every carer should know. Not touched today.</li>
+          <li>Plus 75 more checks across all six zones — nutrition, allergies, toilet-training safety, playground and dog-bite awareness, car-seat fit and more.</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" id="proBtn" href="https://snagtag.gumroad.com/l/Toddler_PRO" target="_blank" rel="noopener">Get SafeLife Toddler PRO — all 84 checks →</a>
+      <div class="note">One-time purchase. Works offline, on any device, no subscription.</div>
+      <button class="btn btn-ghost" id="saveResultsBtn" type="button" style="margin-top:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff">Not ready yet? Save my results instead →</button>
+      <div class="note">Downloads a copy of exactly what you found today, free, no email needed. Nothing here disappears — but nothing reminds you either, so keep it somewhere you'll see it.</div>
+    </div>
+
+    <div class="restart-row"><button id="restartBtn" type="button">↺ Start the check again</button></div>
+
+    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional — not medical advice. Always use your own judgement and consult a health professional for concerns specific to your child.</div>
+  </section>
+
+</main>
+
+<script>
+// ============================================================
+// SOURCE: every check below is drawn verbatim (why/how/measurement/tip)
+// from SafeLife_Toddler_PRO.html, checks T02, T05, T06, T08, T15, T16, T29, T59, T75.
+// No content invented. See build notes for the full source mapping.
+// ============================================================
+const CHECKS = [
+  { zone:'Bedroom & Sleep', verb:'Go look', title:'Your stair gate — screwed, or just wedged?',
+    prompt:'Find the gate at the <strong>top</strong> of your stairs (or picture where one would sit).',
+    yes:'Screwed to the wall', no:'Pressure-fit / not sure / no gate yet',
+    why:'Falls on stairs are among the most common causes of serious head injury in 1–3 year olds. Toddlers can crawl upstairs long before they can climb down safely.',
+    how:'Fit gates certified to BS EN 1930 at the top AND bottom. At the TOP, it must be wall-fixed (screwed) — pressure-fit gates have a trip bar and work loose over weeks of rattling.',
+    standard:'BS EN 1930 — wall-mounted at the top, kept until at least 24 months.',
+    tip:'Top of stairs = screwed to the wall, always. Check every gate\'s tightness on the first day of each month.',
+    src:'Source: SafeLife Toddler PRO, T02 — Stair Gates (BS EN 1930)' },
+
+  { zone:'Bedroom & Sleep', verb:'Think back', title:'What did your toddler pull open today, to reach something up high?',
+    prompt:'Chests of drawers, wardrobes and TVs can be climbed like a staircase.',
+    yes:'Every tall unit is anchored to the wall', no:'Not anchored / not sure',
+    why:'A toddler pulling out drawers creates a staircase. Tip-overs kill young children worldwide every year — most involve furniture parents "never thought could fall".',
+    how:'Anchor every freestanding unit taller than 60cm (24in) to the wall with anti-tip straps (two per unit). Strap the TV too. Anti-tip kits are cheap and take 10 minutes each.',
+    standard:'Anti-tip restraints on every unit over 60cm (24in), two fixings each, into solid wall.',
+    tip:'One weekend, one screwdriver: anchor every tall unit in the house. It\'s the highest-value hour of DIY you\'ll ever do.',
+    src:'Source: SafeLife Toddler PRO, T08 — Furniture &amp; TV Tip-Over' },
+
+  { zone:'Bedroom & Sleep', verb:'Go check', title:'Is there a loop of blind cord hanging below 1.5m (5ft)?',
+    prompt:'Look at the blinds in your toddler\'s room, right now.',
+    yes:'No loop below 1.5m — cordless or cleated', no:'There\'s a loop within reach',
+    why:'A toddler\'s head can slip into a cord loop but not out. Strangulation is silent and takes 15 seconds — it has happened during naps in rooms parents believed were safe.',
+    how:'Choose cordless blinds where you can. For existing ones: fit breakaway connectors, cut looped cords, and cleat cords at least 1.5m (5ft) up. Move cots away from any window with a cord.',
+    standard:'BS EN 13120 — cords cleated 1.5m (5ft)+ high, or breakaway connectors fitted.',
+    tip:'Cordless blinds are the single best nursery upgrade you can make — worth it even where a cord already looks "out of reach".',
+    src:'Source: SafeLife Toddler PRO, T05 — Blind Cord Strangulation (BS EN 13120)' },
+
+  { zone:'Bedroom & Sleep', verb:'Pick one up', title:'The nearest remote, key fob or musical toy — does the battery door need a screwdriver?',
+    prompt:'Check the battery compartment right now.',
+    yes:'Yes, needs a tool to open', no:'Opens with a fingernail / not sure',
+    why:'A lodged button battery burns through the oesophagus within 2 hours — even a "dead" one. It\'s often unwitnessed, and injuries are frequently severe.',
+    how:'Choose toys with screwed battery compartments (EN 71 / IEC 62115). Tape shut or bin anything that opens without a tool. Store spares locked, out of reach.',
+    standard:'EN 71 / IEC 62115 — battery compartments that need a tool to open.',
+    tip:'Tonight, collect every remote, fob and musical toy in the house. Any door that opens without a screwdriver gets taped shut or goes up high.',
+    src:'Source: SafeLife Toddler PRO, T06 — Button Batteries in Toys &amp; Remotes' },
+
+  { zone:'Kitchen & Mealtime', verb:'Think back', title:'Last time you served grapes, cherry tomatoes or sausages — how were they cut?',
+    prompt:'Round, firm, slippery foods are shaped to plug a toddler\'s airway exactly.',
+    yes:'Quartered lengthwise, every time', no:'Halved, whole, or not sure',
+    why:'A toddler\'s airway is roughly the width of their little finger. Choking on round foods remains a leading cause of preventable death at this age.',
+    how:'Quarter grapes, cherry tomatoes and similar foods lengthwise until age 5. Slice sausages lengthwise, never in coins. No whole nuts before 5. Always seated, always supervised.',
+    standard:'Quartered lengthwise until age 5; no whole nuts under 5; always seated and supervised.',
+    tip:'Put the cutting rule on the fridge where every carer sees it: "Round food = cut in four, the long way. Until age five."',
+    src:'Source: SafeLife Toddler PRO, T15 — The Choking Foods List' },
+
+  { zone:'Kitchen & Mealtime', verb:'Think back', title:'Where did your last hot drink sit, near your toddler?',
+    prompt:'A cup stays hot enough to scald for 15–20 minutes after pouring.',
+    yes:'Always back of counter or lidded, never in reach', no:'On a low table / tablecloth / within reach',
+    why:'Hot drinks are the single biggest cause of serious burns in small children. A mug at table-edge sits exactly at grabbing height for a reaching toddler.',
+    how:'Make a "hot drink zone": back of the counter only, never on a pullable tablecloth. Use lidded travel mugs during toddler hours — brief visitors too, their mugs are the classic incident.',
+    standard:'Scald risk persists 15–20 minutes after pouring — "hot drink zone" is back-of-counter only, lidded during toddler hours.',
+    tip:'Make lidded mugs the house rule for everyone, every day, until age 4. It feels fussy for a month, then it\'s just what your family does.',
+    src:'Source: SafeLife Toddler PRO, T16 — Hot Drink Scalds' },
+
+  { zone:'Bathroom & Water', verb:'Think back', title:'Your last bath time — did you leave the room, even for a second?',
+    prompt:'A toddler can drown in 2.5cm (1in) of water in under 60 seconds. Silently.',
+    yes:'Arm\'s reach, the whole time, every time', no:'Stepped out — phone, doorbell, "just a moment"',
+    why:'Toddlers\' large heads overbalance them face-down, and their arms aren\'t strong enough to push up in a slippery tub. Toddler confidence is exactly when parents relax.',
+    how:'Within arm\'s reach, every second, until at least age 4 — no phone, no doorbell. Prep towels and pyjamas before the water runs. If you must leave, the toddler leaves with you.',
+    standard:'Drowning threshold: 2.5cm (1in) of water, under 60 seconds — arm\'s-reach supervision to age 4+.',
+    tip:'The phone goes in the bathroom cabinet during bath time, on silent, out of hand. If it\'s urgent, they\'ll call twice; your toddler only sinks once.',
+    src:'Source: SafeLife Toddler PRO, T29 — Bath Drowning' },
+
+  { zone:'Garden & Outdoors', verb:'Picture it', title:'Any open water in your garden, or a garden your toddler visits?',
+    prompt:'Ponds, fountains, half-barrels — even at grandparents\' or a childminder\'s.',
+    yes:'Fenced, meshed, emptied, or none nearby', no:'Open water, unfenced, or not sure',
+    why:'Garden ponds are a leading location of toddler drowning — silent, seconds-fast, and typically during ordinary supervised days when attention flickered for a moment.',
+    how:'Best option: empty or fill in ponds for the toddler years. Otherwise, rigid mesh (≤25mm/1in grid) or a self-closing gated fence ≥1.1m (43in). Audit relatives\' gardens the same way.',
+    standard:'Rigid mesh ≤25mm (1in) grid, or a self-closing/self-latching fence ≥1.1m (43in).',
+    tip:'Many adults present = nobody responsible. At gatherings near water, appoint a named "water watcher" with a fifteen-minute shift.',
+    src:'Source: SafeLife Toddler PRO, T59 — Garden Ponds &amp; Water Features' },
+
+  { zone:'Car & Road', verb:'Be honest', title:'Do you have a habit that guarantees you never leave the car without your toddler?',
+    prompt:'This isn\'t about carelessness — it happens to loving, sleep-deprived brains.',
+    yes:'Yes — a real habit (bag on back seat, etc.)', no:'No specific habit, just "I wouldn\'t forget"',
+    why:'Cabin temperature can climb 10°C (18°F) in 10 minutes. A toddler\'s body heats 3–5× faster than an adult\'s — fatal heatstroke has happened even in mild weather.',
+    how:'The child leaves the car every time you do — no exceptions. Defeat autopilot with habits: phone or bag on the back-seat floor, a soft toy on the front seat as a visual flag.',
+    standard:'+10°C (18°F) cabin rise in ~10 minutes; cracked windows change little; zero-minutes rule regardless of weather.',
+    tip:'Put your left shoe on the back seat floor when the toddler rides. You will not walk into work half-shod — that\'s the point.',
+    src:'Source: SafeLife Toddler PRO, T75 — Hot Cars' }
+];
+
+const STORE_KEY = 'snagtag-toddler-blindspot-check';
+let state = { idx:0, answers:[], started:false }; // answers[i] = true(safe) / false(flag) / undefined
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.answers)) state = s; }
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('progressWrap').style.display = (id==='screen-check') ? 'block' : 'none';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+function renderCheck(){
+  const i = state.idx;
+  const c = CHECKS[i];
+  document.getElementById('chkZone').textContent = c.zone;
+  document.getElementById('chkVerb').textContent = c.verb;
+  document.getElementById('chkTitle').textContent = c.title;
+  document.getElementById('chkPrompt').innerHTML = c.prompt;
+  document.getElementById('progressText').textContent = 'Check ' + (i+1) + ' of ' + CHECKS.length;
+  document.getElementById('progressPct').textContent = Math.round(((i)/CHECKS.length)*100) + '%';
+  document.getElementById('progressFill').style.width = ((i)/CHECKS.length*100) + '%';
+
+  const opts = document.getElementById('chkOpts');
+  opts.innerHTML = '';
+  const answered = state.answers[i] !== undefined && state.answers[i] !== null;
+
+  [['yes', c.yes, true], ['no', c.no, false]].forEach(([key,label,isSafe])=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    const isSelected = answered && state.answers[i] === isSafe;
+    div.innerHTML = '<span class="ic">'+(isSelected ? '✓' : '')+'</span><span>'+label+'</span>';
+    if(isSelected) div.classList.add('selected', isSafe ? 'safe':'flag');
+    // Options always stay clickable — answering never locks the card. You can
+    // pick either option, look at both, and change your mind right up until
+    // you tap "Next check".
+    div.addEventListener('click', ()=>{
+      state.answers[i] = isSafe;
+      saveState();
+      renderCheck();
+      applyReveal(c, isSafe);
+      document.getElementById('chkNavRow').style.display = 'flex';
+      document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results →' : 'Next check →';
+    });
+    opts.appendChild(div);
+  });
+
+  const rv = document.getElementById('chkReveal');
+  if(answered){
+    applyReveal(c, state.answers[i]);
+    document.getElementById('chkNavRow').style.display = 'flex';
+    document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results →' : 'Next check →';
+  } else {
+    rv.classList.remove('show');
+    document.getElementById('chkNavRow').style.display = 'none';
+  }
+  document.getElementById('chkBackBtn').style.visibility = (i===0) ? 'hidden' : 'visible';
+}
+
+// Two genuinely different, real replies per check — never the same text for
+// "sorted" and "not yet". Both branches quote only real fields from the
+// source SafeLife check (why/how/standard/tip) — nothing invented either way.
+function applyReveal(c, isSafe){
+  const rv = document.getElementById('chkReveal');
+  rv.classList.add('show');
+  rv.classList.toggle('good', !!isSafe);
+  rv.classList.toggle('bad', !isSafe);
+  const kicker = document.getElementById('revealKicker');
+  const line1 = document.getElementById('revealWhy');
+  const line2 = document.getElementById('revealHow');
+  if(isSafe){
+    kicker.textContent = '✓ Good — that\'s sorted';
+    line1.textContent = 'That matches the standard: ' + c.standard;
+    line2.textContent = c.tip;
+  } else {
+    kicker.textContent = '⚠ Worth fixing — here\'s why';
+    line1.textContent = c.why;
+    line2.textContent = c.how;
+  }
+  document.getElementById('revealSrc').textContent = c.src;
+}
+
+document.getElementById('chkNextBtn').addEventListener('click', ()=>{
+  if(state.idx < CHECKS.length-1){
+    state.idx++; saveState(); renderCheck(); show('screen-check');
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    renderResult(); show('screen-result');
+  }
+});
+document.getElementById('chkBackBtn').addEventListener('click', ()=>{
+  if(state.idx>0){ state.idx--; saveState(); renderCheck(); show('screen-check'); }
+});
+
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  state = { idx:0, answers:[], started:true }; saveState();
+  renderCheck(); show('screen-check');
+});
+document.getElementById('restartBtn').addEventListener('click', ()=>{
+  state = { idx:0, answers:[], started:true }; saveState();
+  renderCheck(); show('screen-check');
+});
+
+// Save my results — a real, no-email, offline keepsake. Downloads a small
+// self-contained HTML file (same brand, works without this app) listing
+// exactly what was found today. No account, no server, nothing tracked.
+document.getElementById('saveResultsBtn').addEventListener('click', ()=>{
+  const safeItems = CHECKS.filter((c,i)=>state.answers[i]===true);
+  const flagItems = CHECKS.filter((c,i)=>state.answers[i]===false);
+  const dateStr = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
+  const rowsFlag = flagItems.map(c=>'<div class="row flag"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.how+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing flagged — every check today was already sorted.</p>';
+  const rowsSafe = safeItems.map(c=>'<div class="row safe"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.tip+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing marked sorted yet.</p>';
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>My Toddler Blind-Spot Check — '+dateStr+'</title>'
+    + '<style>body{font-family:-apple-system,Inter,sans-serif;background:#F9F6F0;color:#0D1B2A;max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}'
+    + 'h1{font-family:Sora,sans-serif;font-size:1.5rem;margin:0 0 4px}p.sub{color:#6B7A8D;margin:0 0 26px;font-size:14px}'
+    + 'h2{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#6B7A8D;margin:26px 0 10px}'
+    + '.row{border-left:4px solid #F59E0B;background:#fff;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:10px}'
+    + '.row.safe{border-left-color:#15803D}.row.flag{border-left-color:#B45309}'
+    + '.row strong{display:block;font-size:14.5px;margin-bottom:3px}.row span{font-size:13.5px;color:#3A4A5C}'
+    + '.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#1A1200;font-weight:700;padding:13px 20px;border-radius:10px;text-decoration:none}'
+    + 'footer{margin-top:30px;padding-top:16px;border-top:1px solid #EDE6D6;font-size:11.5px;color:#8194A7}</style></head><body>'
+    + '<h1>Your Toddler Blind-Spot Check</h1><p class="sub">Saved '+dateStr+' &middot; SafeLife by The Snag Tag</p>'
+    + '<h2>Check today</h2>' + rowsFlag
+    + '<h2>Already sorted</h2>' + rowsSafe
+    + '<a class="cta" href="https://snagtag.gumroad.com/l/Toddler_PRO" target="_blank" rel="noopener">Get SafeLife Toddler PRO — all 84 checks →</a>'
+    + '<footer>This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional — not medical advice. Saved locally to your device; nothing was sent anywhere.</footer>'
+    + '</body></html>';
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'toddler-blind-spot-results.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+});
+
+function renderResult(){
+  const total = CHECKS.length;
+  const safeCount = state.answers.filter(a=>a===true).length;
+  const flagCount = state.answers.filter(a=>a===false).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSafe').textContent = safeCount;
+  document.getElementById('statFlag').textContent = flagCount;
+
+  document.getElementById('resultHeadline').textContent =
+    flagCount === 0 ? 'Nine for nine — genuinely well done' :
+    flagCount <= 2 ? 'Close. A couple of things to sort today' :
+    'You just found real blind spots';
+
+  // zone breakdown
+  const zones = {};
+  CHECKS.forEach((c,i)=>{
+    if(!zones[c.zone]) zones[c.zone] = {safe:0,total:0};
+    zones[c.zone].total++;
+    if(state.answers[i]===true) zones[c.zone].safe++;
+  });
+  const zb = document.getElementById('zoneBars');
+  zb.innerHTML = '';
+  Object.keys(zones).forEach(z=>{
+    const d = zones[z];
+    const pct = Math.round((d.safe/d.total)*100);
+    const row = document.createElement('div');
+    row.className = 'zbar-row';
+    row.innerHTML = '<div class="zbar-label">'+z+'</div><div class="zbar-track"><div class="zbar-fill'+(pct<100?' partial':'')+'" style="width:'+pct+'%"></div></div><div class="zbar-count">'+d.safe+'/'+d.total+'</div>';
+    zb.appendChild(row);
+  });
+
+  const flagWrap = document.getElementById('findingsFlag');
+  const safeWrap = document.getElementById('findingsSafe');
+  flagWrap.innerHTML = ''; safeWrap.innerHTML = '';
+  if(flagCount===0){
+    flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft)">Nothing flagged today — see the sorted list below, and the zones this check didn\'t open yet.</p>';
+  }
+  CHECKS.forEach((c,i)=>{
+    const isSafe = state.answers[i]===true;
+    const div = document.createElement('div');
+    div.className = 'finding ' + (isSafe?'safe':'flag');
+    div.innerHTML = '<div class="fic">'+(isSafe?'✓':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted — keep it that way.' : c.how)+'</div></div>';
+    (isSafe ? safeWrap : flagWrap).appendChild(div);
+  });
+
+  // quick win — prefer a behaviour-only fix from the flagged list
+  const behaviourFirst = [5,6,8,4]; // hot drinks, bath, hot cars, choking-food habit
+  let qwIndex = behaviourFirst.find(i => state.answers[i]===false);
+  if(qwIndex === undefined) qwIndex = CHECKS.findIndex((c,i)=>state.answers[i]===false);
+  if(qwIndex === undefined || qwIndex === -1) qwIndex = 5; // default: hot drinks, always worth reinforcing
+  const qw = CHECKS[qwIndex];
+  document.getElementById('qwTitle').textContent = qw.title.replace(/\?$/,'');
+  document.getElementById('qwBody').textContent = qw.how;
+
+  // PRO bridge — dynamic on findings
+  const bridgeBody = flagCount === 0
+    ? 'You\'re sorted on all nine of today\'s highest-stakes checks. The SafeLife Toddler system covers the other 75 — the quieter risks that don\'t announce themselves until something goes wrong.'
+    : 'Today\'s check found ' + flagCount + ' of the highest-stakes gaps in a toddler\'s world — the ones that cause real injuries, not the small stuff. SafeLife Toddler PRO is the complete 84-check, 6-zone system built to close every gap like these, not just the nine you saw today.';
+  document.getElementById('bridgeBody').textContent = bridgeBody;
+}
+
+// theme
+function applyMode(m){
+  document.body.setAttribute('data-mode', m);
+  document.getElementById('modeToggle').textContent = m==='dark' ? '☀️' : '🌙';
+  try{ localStorage.setItem('snagtag-toddler-mode', m); }catch(e){}
+}
+document.getElementById('modeToggle').addEventListener('click', ()=>{
+  applyMode(document.body.getAttribute('data-mode')==='dark' ? 'light' : 'dark');
+});
+(function initMode(){
+  let m = 'light';
+  try{
+    m = localStorage.getItem('snagtag-toddler-mode') ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }catch(e){}
+  applyMode(m);
+})();
+
+// resume in-progress session
+loadState();
+if(state.started && state.idx < CHECKS.length && !(state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined))){
+  renderCheck(); show('screen-check');
+} else if(state.started && state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined && a!==null)){
+  renderResult(); show('screen-result');
+}
+</script>
+</body>
+</html>
