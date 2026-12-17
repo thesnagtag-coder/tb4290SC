@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>The Toddler Blind-Spot Check — SafeLife by The Snag Tag</title>
-<meta name="description" content="A 5-minute walk through your home. Find out what a toddler could get into today — free, from The Snag Tag.">
+<title>The Toddler Blind-Spot Check - SafeLife by The Snag Tag</title>
+<meta name="description" content="A 5-minute walk through your home. Find out what a toddler could get into today - free, from The Snag Tag.">
 <style>
 :root{
   --accent:#F59E0B; --accent-dark:#D97706; --accent-rgb:245,158,11;
@@ -209,13 +209,13 @@ body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
   <!-- SCREEN: HOOK -->
   <section class="screen active" id="screen-hook">
     <div class="hook">
-      <span class="hook-badge">👀 For parents of a 1&ndash;3 year old</span>
+      <span class="hook-badge">👀 For parents of a 1-3 year old</span>
       <h1>Walk your home for <em>5 minutes.</em><br>See what your toddler already sees.</h1>
-      <p class="lede">Nine real hazards, pulled from The Snag Tag's own 84-check SafeLife Toddler system. No signup, no fear-mongering &mdash; just a fast look at what a 1&ndash;3 year old could get into today.</p>
+      <p class="lede">Nine real hazards, pulled from The Snag Tag's own 84-check SafeLife Toddler system. No signup, no fear-mongering - just a fast look at what a 1-3 year old could get into today.</p>
       <div class="hook-facts">
         <div class="hook-fact"><div class="n">9</div><div class="t">real checks</div></div>
         <div class="hook-fact"><div class="n">~5</div><div class="t">minutes</div></div>
-        <div class="hook-fact"><div class="n">£0</div><div class="t">to start</div></div>
+        <div class="hook-fact"><div class="n">Free</div><div class="t">to start</div></div>
       </div>
       <button class="btn btn-primary" id="startBtn" type="button">Start the Blind-Spot Check →</button>
       <div class="hint-row">Free. No account. Your answers stay on this device.</div>
@@ -230,7 +230,7 @@ body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
       <h2 id="chkTitle"></h2>
       <p class="prompt" id="chkPrompt"></p>
       <div class="opts" id="chkOpts"></div>
-      <p class="change-hint">Pick either one — you can change your answer any time before you move on.</p>
+      <p class="change-hint">Pick either one - you can change your answer any time before you move on.</p>
       <div class="reveal" id="chkReveal">
         <div class="rk" id="revealKicker">Here's what actually matters</div>
         <p id="revealWhy"></p>
@@ -267,7 +267,7 @@ body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
     <div id="findingsSafe"></div>
 
     <div class="quickwin" id="quickwin">
-      <div class="qk">⚡ Quick win — do this now, free</div>
+      <div class="qk">⚡ Quick win - do this now, free</div>
       <h3 id="qwTitle"></h3>
       <p id="qwBody"></p>
     </div>
@@ -279,19 +279,19 @@ body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
       <div class="still">
         <h4>Today's check opened 5 of 6 zones on purpose. The 6th is still closed:</h4>
         <ul>
-          <li><strong>Feelings &amp; Safeguarding</strong> — body-safety language, tantrums, screen time, and the red flags every carer should know. Not touched today.</li>
-          <li>Plus 75 more checks across all six zones — nutrition, allergies, toilet-training safety, playground and dog-bite awareness, car-seat fit and more.</li>
+          <li><strong>Feelings &amp; Safeguarding</strong> - body-safety language, tantrums, screen time, and the red flags every carer should know. Not touched today.</li>
+          <li>Plus 75 more checks across all six zones - nutrition, allergies, toilet-training safety, playground and dog-bite awareness, car-seat fit and more.</li>
         </ul>
       </div>
-      <a class="btn btn-primary" id="proBtn" href="https://snagtag.gumroad.com/l/Toddler_PRO" target="_blank" rel="noopener">Get SafeLife Toddler PRO — all 84 checks →</a>
-      <div class="note">One-time purchase. Works offline, on any device, no subscription.</div>
+      <a class="btn btn-primary" id="proBtn" href="https://snagtag.gumroad.com/l/Toddler_PRO" target="_blank" rel="noopener">Get SafeLife Toddler PRO - all 84 checks →</a>
+      <div class="note">One-time purchase. Any device, no subscription.</div>
       <button class="btn btn-ghost" id="saveResultsBtn" type="button" style="margin-top:12px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff">Not ready yet? Save my results instead →</button>
-      <div class="note">Downloads a copy of exactly what you found today, free, no email needed. Nothing here disappears — but nothing reminds you either, so keep it somewhere you'll see it.</div>
+      <div class="note">Downloads a copy of exactly what you found today, free, no email needed. Nothing here disappears - but nothing reminds you either, so keep it somewhere you'll see it.</div>
     </div>
 
     <div class="restart-row"><button id="restartBtn" type="button">↺ Start the check again</button></div>
 
-    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional — not medical advice. Always use your own judgement and consult a health professional for concerns specific to your child.</div>
+    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice. Always use your own judgement and consult a health professional for concerns specific to your child.</div>
   </section>
 
 </main>
@@ -303,86 +303,86 @@ body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
 // No content invented. See build notes for the full source mapping.
 // ============================================================
 const CHECKS = [
-  { zone:'Bedroom & Sleep', verb:'Go look', title:'Your stair gate — screwed, or just wedged?',
+  { zone:'Bedroom & Sleep', verb:'Go look', title:'Your stair gate - screwed, or just wedged?',
     prompt:'Find the gate at the <strong>top</strong> of your stairs (or picture where one would sit).',
     yes:'Screwed to the wall', no:'Pressure-fit / not sure / no gate yet',
-    why:'Falls on stairs are among the most common causes of serious head injury in 1–3 year olds. Toddlers can crawl upstairs long before they can climb down safely.',
-    how:'Fit gates certified to BS EN 1930 at the top AND bottom. At the TOP, it must be wall-fixed (screwed) — pressure-fit gates have a trip bar and work loose over weeks of rattling.',
-    standard:'BS EN 1930 — wall-mounted at the top, kept until at least 24 months.',
+    why:'Falls on stairs are among the most common causes of serious head injury in 1-3 year olds. Toddlers can crawl upstairs long before they can climb down safely.',
+    how:'Fit gates certified to BS EN 1930 at the top AND bottom. At the TOP, it must be wall-fixed (screwed) - pressure-fit gates have a trip bar and work loose over weeks of rattling.',
+    standard:'BS EN 1930 - wall-mounted at the top, kept until at least 24 months.',
     tip:'Top of stairs = screwed to the wall, always. Check every gate\'s tightness on the first day of each month.',
-    src:'Source: SafeLife Toddler PRO, T02 — Stair Gates (BS EN 1930)' },
+    src:'Source: SafeLife Toddler PRO, T02 - Stair Gates (BS EN 1930)' },
 
   { zone:'Bedroom & Sleep', verb:'Think back', title:'What did your toddler pull open today, to reach something up high?',
     prompt:'Chests of drawers, wardrobes and TVs can be climbed like a staircase.',
     yes:'Every tall unit is anchored to the wall', no:'Not anchored / not sure',
-    why:'A toddler pulling out drawers creates a staircase. Tip-overs kill young children worldwide every year — most involve furniture parents "never thought could fall".',
+    why:'A toddler pulling out drawers creates a staircase. Tip-overs kill young children worldwide every year - most involve furniture parents "never thought could fall".',
     how:'Anchor every freestanding unit taller than 60cm (24in) to the wall with anti-tip straps (two per unit). Strap the TV too. Anti-tip kits are cheap and take 10 minutes each.',
     standard:'Anti-tip restraints on every unit over 60cm (24in), two fixings each, into solid wall.',
     tip:'One weekend, one screwdriver: anchor every tall unit in the house. It\'s the highest-value hour of DIY you\'ll ever do.',
-    src:'Source: SafeLife Toddler PRO, T08 — Furniture &amp; TV Tip-Over' },
+    src:'Source: SafeLife Toddler PRO, T08 - Furniture &amp; TV Tip-Over' },
 
   { zone:'Bedroom & Sleep', verb:'Go check', title:'Is there a loop of blind cord hanging below 1.5m (5ft)?',
     prompt:'Look at the blinds in your toddler\'s room, right now.',
-    yes:'No loop below 1.5m — cordless or cleated', no:'There\'s a loop within reach',
-    why:'A toddler\'s head can slip into a cord loop but not out. Strangulation is silent and takes 15 seconds — it has happened during naps in rooms parents believed were safe.',
+    yes:'No loop below 1.5m - cordless or cleated', no:'There\'s a loop within reach',
+    why:'A toddler\'s head can slip into a cord loop but not out. Strangulation is silent and takes 15 seconds - it has happened during naps in rooms parents believed were safe.',
     how:'Choose cordless blinds where you can. For existing ones: fit breakaway connectors, cut looped cords, and cleat cords at least 1.5m (5ft) up. Move cots away from any window with a cord.',
-    standard:'BS EN 13120 — cords cleated 1.5m (5ft)+ high, or breakaway connectors fitted.',
-    tip:'Cordless blinds are the single best nursery upgrade you can make — worth it even where a cord already looks "out of reach".',
-    src:'Source: SafeLife Toddler PRO, T05 — Blind Cord Strangulation (BS EN 13120)' },
+    standard:'BS EN 13120 - cords cleated 1.5m (5ft)+ high, or breakaway connectors fitted.',
+    tip:'Cordless blinds are the single best nursery upgrade you can make - worth it even where a cord already looks "out of reach".',
+    src:'Source: SafeLife Toddler PRO, T05 - Blind Cord Strangulation (BS EN 13120)' },
 
-  { zone:'Bedroom & Sleep', verb:'Pick one up', title:'The nearest remote, key fob or musical toy — does the battery door need a screwdriver?',
+  { zone:'Bedroom & Sleep', verb:'Pick one up', title:'The nearest remote, key fob or musical toy - does the battery door need a screwdriver?',
     prompt:'Check the battery compartment right now.',
     yes:'Yes, needs a tool to open', no:'Opens with a fingernail / not sure',
-    why:'A lodged button battery burns through the oesophagus within 2 hours — even a "dead" one. It\'s often unwitnessed, and injuries are frequently severe.',
+    why:'A lodged button battery burns through the oesophagus within 2 hours - even a "dead" one. It\'s often unwitnessed, and injuries are frequently severe.',
     how:'Choose toys with screwed battery compartments (EN 71 / IEC 62115). Tape shut or bin anything that opens without a tool. Store spares locked, out of reach.',
-    standard:'EN 71 / IEC 62115 — battery compartments that need a tool to open.',
+    standard:'EN 71 / IEC 62115 - battery compartments that need a tool to open.',
     tip:'Tonight, collect every remote, fob and musical toy in the house. Any door that opens without a screwdriver gets taped shut or goes up high.',
-    src:'Source: SafeLife Toddler PRO, T06 — Button Batteries in Toys &amp; Remotes' },
+    src:'Source: SafeLife Toddler PRO, T06 - Button Batteries in Toys &amp; Remotes' },
 
-  { zone:'Kitchen & Mealtime', verb:'Think back', title:'Last time you served grapes, cherry tomatoes or sausages — how were they cut?',
+  { zone:'Kitchen & Mealtime', verb:'Think back', title:'Last time you served grapes, cherry tomatoes or sausages - how were they cut?',
     prompt:'Round, firm, slippery foods are shaped to plug a toddler\'s airway exactly.',
     yes:'Quartered lengthwise, every time', no:'Halved, whole, or not sure',
     why:'A toddler\'s airway is roughly the width of their little finger. Choking on round foods remains a leading cause of preventable death at this age.',
     how:'Quarter grapes, cherry tomatoes and similar foods lengthwise until age 5. Slice sausages lengthwise, never in coins. No whole nuts before 5. Always seated, always supervised.',
     standard:'Quartered lengthwise until age 5; no whole nuts under 5; always seated and supervised.',
     tip:'Put the cutting rule on the fridge where every carer sees it: "Round food = cut in four, the long way. Until age five."',
-    src:'Source: SafeLife Toddler PRO, T15 — The Choking Foods List' },
+    src:'Source: SafeLife Toddler PRO, T15 - The Choking Foods List' },
 
   { zone:'Kitchen & Mealtime', verb:'Think back', title:'Where did your last hot drink sit, near your toddler?',
-    prompt:'A cup stays hot enough to scald for 15–20 minutes after pouring.',
+    prompt:'A cup stays hot enough to scald for 15-20 minutes after pouring.',
     yes:'Always back of counter or lidded, never in reach', no:'On a low table / tablecloth / within reach',
     why:'Hot drinks are the single biggest cause of serious burns in small children. A mug at table-edge sits exactly at grabbing height for a reaching toddler.',
-    how:'Make a "hot drink zone": back of the counter only, never on a pullable tablecloth. Use lidded travel mugs during toddler hours — brief visitors too, their mugs are the classic incident.',
-    standard:'Scald risk persists 15–20 minutes after pouring — "hot drink zone" is back-of-counter only, lidded during toddler hours.',
+    how:'Make a "hot drink zone": back of the counter only, never on a pullable tablecloth. Use lidded travel mugs during toddler hours - brief visitors too, their mugs are the classic incident.',
+    standard:'Scald risk persists 15-20 minutes after pouring - "hot drink zone" is back-of-counter only, lidded during toddler hours.',
     tip:'Make lidded mugs the house rule for everyone, every day, until age 4. It feels fussy for a month, then it\'s just what your family does.',
-    src:'Source: SafeLife Toddler PRO, T16 — Hot Drink Scalds' },
+    src:'Source: SafeLife Toddler PRO, T16 - Hot Drink Scalds' },
 
-  { zone:'Bathroom & Water', verb:'Think back', title:'Your last bath time — did you leave the room, even for a second?',
+  { zone:'Bathroom & Water', verb:'Think back', title:'Your last bath time - did you leave the room, even for a second?',
     prompt:'A toddler can drown in 2.5cm (1in) of water in under 60 seconds. Silently.',
-    yes:'Arm\'s reach, the whole time, every time', no:'Stepped out — phone, doorbell, "just a moment"',
+    yes:'Arm\'s reach, the whole time, every time', no:'Stepped out - phone, doorbell, "just a moment"',
     why:'Toddlers\' large heads overbalance them face-down, and their arms aren\'t strong enough to push up in a slippery tub. Toddler confidence is exactly when parents relax.',
-    how:'Within arm\'s reach, every second, until at least age 4 — no phone, no doorbell. Prep towels and pyjamas before the water runs. If you must leave, the toddler leaves with you.',
-    standard:'Drowning threshold: 2.5cm (1in) of water, under 60 seconds — arm\'s-reach supervision to age 4+.',
+    how:'Within arm\'s reach, every second, until at least age 4 - no phone, no doorbell. Prep towels and pyjamas before the water runs. If you must leave, the toddler leaves with you.',
+    standard:'Drowning threshold: 2.5cm (1in) of water, under 60 seconds - arm\'s-reach supervision to age 4+.',
     tip:'The phone goes in the bathroom cabinet during bath time, on silent, out of hand. If it\'s urgent, they\'ll call twice; your toddler only sinks once.',
-    src:'Source: SafeLife Toddler PRO, T29 — Bath Drowning' },
+    src:'Source: SafeLife Toddler PRO, T29 - Bath Drowning' },
 
   { zone:'Garden & Outdoors', verb:'Picture it', title:'Any open water in your garden, or a garden your toddler visits?',
-    prompt:'Ponds, fountains, half-barrels — even at grandparents\' or a childminder\'s.',
+    prompt:'Ponds, fountains, half-barrels - even at grandparents\' or a childminder\'s.',
     yes:'Fenced, meshed, emptied, or none nearby', no:'Open water, unfenced, or not sure',
-    why:'Garden ponds are a leading location of toddler drowning — silent, seconds-fast, and typically during ordinary supervised days when attention flickered for a moment.',
+    why:'Garden ponds are a leading location of toddler drowning - silent, seconds-fast, and typically during ordinary supervised days when attention flickered for a moment.',
     how:'Best option: empty or fill in ponds for the toddler years. Otherwise, rigid mesh (≤25mm/1in grid) or a self-closing gated fence ≥1.1m (43in). Audit relatives\' gardens the same way.',
     standard:'Rigid mesh ≤25mm (1in) grid, or a self-closing/self-latching fence ≥1.1m (43in).',
     tip:'Many adults present = nobody responsible. At gatherings near water, appoint a named "water watcher" with a fifteen-minute shift.',
-    src:'Source: SafeLife Toddler PRO, T59 — Garden Ponds &amp; Water Features' },
+    src:'Source: SafeLife Toddler PRO, T59 - Garden Ponds &amp; Water Features' },
 
   { zone:'Car & Road', verb:'Be honest', title:'Do you have a habit that guarantees you never leave the car without your toddler?',
-    prompt:'This isn\'t about carelessness — it happens to loving, sleep-deprived brains.',
-    yes:'Yes — a real habit (bag on back seat, etc.)', no:'No specific habit, just "I wouldn\'t forget"',
-    why:'Cabin temperature can climb 10°C (18°F) in 10 minutes. A toddler\'s body heats 3–5× faster than an adult\'s — fatal heatstroke has happened even in mild weather.',
-    how:'The child leaves the car every time you do — no exceptions. Defeat autopilot with habits: phone or bag on the back-seat floor, a soft toy on the front seat as a visual flag.',
+    prompt:'This isn\'t about carelessness - it happens to loving, sleep-deprived brains.',
+    yes:'Yes - a real habit (bag on back seat, etc.)', no:'No specific habit, just "I wouldn\'t forget"',
+    why:'Cabin temperature can climb 10°C (18°F) in 10 minutes. A toddler\'s body heats 3-5× faster than an adult\'s - fatal heatstroke has happened even in mild weather.',
+    how:'The child leaves the car every time you do - no exceptions. Defeat autopilot with habits: phone or bag on the back-seat floor, a soft toy on the front seat as a visual flag.',
     standard:'+10°C (18°F) cabin rise in ~10 minutes; cracked windows change little; zero-minutes rule regardless of weather.',
-    tip:'Put your left shoe on the back seat floor when the toddler rides. You will not walk into work half-shod — that\'s the point.',
-    src:'Source: SafeLife Toddler PRO, T75 — Hot Cars' }
+    tip:'Put your left shoe on the back seat floor when the toddler rides. You will not walk into work half-shod - that\'s the point.',
+    src:'Source: SafeLife Toddler PRO, T75 - Hot Cars' }
 ];
 
 const STORE_KEY = 'snagtag-toddler-blindspot-check';
@@ -426,7 +426,7 @@ function renderCheck(){
     const isSelected = answered && state.answers[i] === isSafe;
     div.innerHTML = '<span class="ic">'+(isSelected ? '✓' : '')+'</span><span>'+label+'</span>';
     if(isSelected) div.classList.add('selected', isSafe ? 'safe':'flag');
-    // Options always stay clickable — answering never locks the card. You can
+    // Options always stay clickable - answering never locks the card. You can
     // pick either option, look at both, and change your mind right up until
     // you tap "Next check".
     div.addEventListener('click', ()=>{
@@ -452,9 +452,9 @@ function renderCheck(){
   document.getElementById('chkBackBtn').style.visibility = (i===0) ? 'hidden' : 'visible';
 }
 
-// Two genuinely different, real replies per check — never the same text for
+// Two genuinely different, real replies per check - never the same text for
 // "sorted" and "not yet". Both branches quote only real fields from the
-// source SafeLife check (why/how/standard/tip) — nothing invented either way.
+// source SafeLife check (why/how/standard/tip) - nothing invented either way.
 function applyReveal(c, isSafe){
   const rv = document.getElementById('chkReveal');
   rv.classList.add('show');
@@ -464,11 +464,11 @@ function applyReveal(c, isSafe){
   const line1 = document.getElementById('revealWhy');
   const line2 = document.getElementById('revealHow');
   if(isSafe){
-    kicker.textContent = '✓ Good — that\'s sorted';
+    kicker.textContent = '✓ Good - that\'s sorted';
     line1.textContent = 'That matches the standard: ' + c.standard;
     line2.textContent = c.tip;
   } else {
-    kicker.textContent = '⚠ Worth fixing — here\'s why';
+    kicker.textContent = '⚠ Worth fixing - here\'s why';
     line1.textContent = c.why;
     line2.textContent = c.how;
   }
@@ -502,16 +502,16 @@ document.getElementById('restartBtn').addEventListener('click', ()=>{
   renderCheck(); show('screen-check');
 });
 
-// Save my results — a real, no-email, offline keepsake. Downloads a small
+// Save my results - a real, no-email, offline keepsake. Downloads a small
 // self-contained HTML file (same brand, works without this app) listing
 // exactly what was found today. No account, no server, nothing tracked.
 document.getElementById('saveResultsBtn').addEventListener('click', ()=>{
   const safeItems = CHECKS.filter((c,i)=>state.answers[i]===true);
   const flagItems = CHECKS.filter((c,i)=>state.answers[i]===false);
   const dateStr = new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
-  const rowsFlag = flagItems.map(c=>'<div class="row flag"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.how+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing flagged — every check today was already sorted.</p>';
+  const rowsFlag = flagItems.map(c=>'<div class="row flag"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.how+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing flagged - every check today was already sorted.</p>';
   const rowsSafe = safeItems.map(c=>'<div class="row safe"><strong>'+c.title.replace(/\?$/,'')+'</strong><span>'+c.tip+'</span></div>').join('') || '<p style="color:#6B7A8D">Nothing marked sorted yet.</p>';
-  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>My Toddler Blind-Spot Check — '+dateStr+'</title>'
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>My Toddler Blind-Spot Check - '+dateStr+'</title>'
     + '<style>body{font-family:-apple-system,Inter,sans-serif;background:#F9F6F0;color:#0D1B2A;max-width:640px;margin:0 auto;padding:32px 20px;line-height:1.6}'
     + 'h1{font-family:Sora,sans-serif;font-size:1.5rem;margin:0 0 4px}p.sub{color:#6B7A8D;margin:0 0 26px;font-size:14px}'
     + 'h2{font-size:1rem;text-transform:uppercase;letter-spacing:.05em;color:#6B7A8D;margin:26px 0 10px}'
@@ -523,8 +523,8 @@ document.getElementById('saveResultsBtn').addEventListener('click', ()=>{
     + '<h1>Your Toddler Blind-Spot Check</h1><p class="sub">Saved '+dateStr+' &middot; SafeLife by The Snag Tag</p>'
     + '<h2>Check today</h2>' + rowsFlag
     + '<h2>Already sorted</h2>' + rowsSafe
-    + '<a class="cta" href="https://snagtag.gumroad.com/l/Toddler_PRO" target="_blank" rel="noopener">Get SafeLife Toddler PRO — all 84 checks →</a>'
-    + '<footer>This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional — not medical advice. Saved locally to your device; nothing was sent anywhere.</footer>'
+    + '<a class="cta" href="https://snagtag.gumroad.com/l/Toddler_PRO" target="_blank" rel="noopener">Get SafeLife Toddler PRO - all 84 checks →</a>'
+    + '<footer>This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice. Saved locally to your device; nothing was sent anywhere.</footer>'
     + '</body></html>';
   const blob = new Blob([html], {type:'text/html'});
   const url = URL.createObjectURL(blob);
@@ -546,7 +546,7 @@ function renderResult(){
   document.getElementById('statFlag').textContent = flagCount;
 
   document.getElementById('resultHeadline').textContent =
-    flagCount === 0 ? 'Nine for nine — genuinely well done' :
+    flagCount === 0 ? 'Nine for nine - genuinely well done' :
     flagCount <= 2 ? 'Close. A couple of things to sort today' :
     'You just found real blind spots';
 
@@ -572,17 +572,17 @@ function renderResult(){
   const safeWrap = document.getElementById('findingsSafe');
   flagWrap.innerHTML = ''; safeWrap.innerHTML = '';
   if(flagCount===0){
-    flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft)">Nothing flagged today — see the sorted list below, and the zones this check didn\'t open yet.</p>';
+    flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft)">Nothing flagged today - see the sorted list below, and the zones this check didn\'t open yet.</p>';
   }
   CHECKS.forEach((c,i)=>{
     const isSafe = state.answers[i]===true;
     const div = document.createElement('div');
     div.className = 'finding ' + (isSafe?'safe':'flag');
-    div.innerHTML = '<div class="fic">'+(isSafe?'✓':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted — keep it that way.' : c.how)+'</div></div>';
+    div.innerHTML = '<div class="fic">'+(isSafe?'✓':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted - keep it that way.' : c.how)+'</div></div>';
     (isSafe ? safeWrap : flagWrap).appendChild(div);
   });
 
-  // quick win — prefer a behaviour-only fix from the flagged list
+  // quick win - prefer a behaviour-only fix from the flagged list
   const behaviourFirst = [5,6,8,4]; // hot drinks, bath, hot cars, choking-food habit
   let qwIndex = behaviourFirst.find(i => state.answers[i]===false);
   if(qwIndex === undefined) qwIndex = CHECKS.findIndex((c,i)=>state.answers[i]===false);
@@ -591,10 +591,10 @@ function renderResult(){
   document.getElementById('qwTitle').textContent = qw.title.replace(/\?$/,'');
   document.getElementById('qwBody').textContent = qw.how;
 
-  // PRO bridge — dynamic on findings
+  // PRO bridge - dynamic on findings
   const bridgeBody = flagCount === 0
-    ? 'You\'re sorted on all nine of today\'s highest-stakes checks. The SafeLife Toddler system covers the other 75 — the quieter risks that don\'t announce themselves until something goes wrong.'
-    : 'Today\'s check found ' + flagCount + ' of the highest-stakes gaps in a toddler\'s world — the ones that cause real injuries, not the small stuff. SafeLife Toddler PRO is the complete 84-check, 6-zone system built to close every gap like these, not just the nine you saw today.';
+    ? 'You\'re sorted on all nine of today\'s highest-stakes checks. The SafeLife Toddler system covers the other 75 - the quieter risks that don\'t announce themselves until something goes wrong.'
+    : 'Today\'s check found ' + flagCount + ' of the highest-stakes gaps in a toddler\'s world - the ones that cause real injuries, not the small stuff. SafeLife Toddler PRO is the complete 84-check, 6-zone system built to close every gap like these, not just the nine you saw today.';
   document.getElementById('bridgeBody').textContent = bridgeBody;
 }
 
